@@ -1,1 +1,4 @@
 datasets/
+__pycache__/
+reports/dataset_analysis/
+reports/dataset_pipeline_tests/run-*/

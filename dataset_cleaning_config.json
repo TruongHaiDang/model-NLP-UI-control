@@ -1,0 +1,12 @@
+{
+  "normalize_strings": true,
+  "normalize_roles": true,
+  "rewrite_web_query": true,
+  "remove_invalid_elements": true,
+  "clear_invalid_boxes": true,
+  "deduplicate_elements": true,
+  "deduplicate_samples": true,
+  "remove_cross_split_duplicates": true,
+  "drop_hidden_non_targets": false,
+  "warn_context_size_above": null
+}
