@@ -1,0 +1,102 @@
+seed: 42
+dataset:
+  root: datasets/final_vi
+  context_database: contexts.sqlite
+  train_file: train.jsonl
+  validation_file: validation.jsonl
+  test_web_file: test_web.jsonl
+  test_mobile_file: test_mobile.jsonl
+  max_query_tokens: 64
+  max_element_tokens: 64
+  max_elements: null
+  context_cache_size: 16
+  sanitize_html: true
+  train_limit: null
+  validation_limit: null
+  test_limit: null
+  index_directory: .cache/dataset
+  vocabulary_path: .cache/vocabulary/roles.json
+dataloader:
+  batch_size: 1
+  num_workers: 2
+  pin_memory: auto
+  persistent_workers: true
+  shuffle: true
+  bucket_by_context_size: true
+  bucket_size: 128
+  max_padded_elements_per_batch: null
+  max_context_attention_cost: null
+model:
+  text_encoder:
+    name: FacebookAI/xlm-roberta-base
+    freeze: true
+    pooling: mean
+    element_chunk_size: 32
+    gradient_checkpointing: false
+  element_encoder:
+    role_embedding_dim: 32
+    bbox_embedding_dim: 32
+    clickable_embedding_dim: 8
+    enabled_embedding_dim: 8
+    output_dim: 256
+  context_encoder:
+    enabled: true
+    num_layers: 2
+    num_heads: 8
+    feedforward_dim: 1024
+    dropout: 0.1
+  hierarchy:
+    enabled: false
+  cross_attention:
+    enabled: true
+    num_heads: 8
+    dropout: 0.1
+  pointer_head:
+    type: additive
+    hidden_dim: 256
+  features:
+    text: true
+    role: true
+    bbox: true
+    clickable: true
+    enabled: true
+training:
+  device: auto
+  epochs: 30
+  learning_rate: 0.0003
+  backbone_learning_rate: 0.00002
+  weight_decay: 0.01
+  optimizer: adamw
+  scheduler: cosine
+  warmup_ratio: 0.05
+  gradient_clip_norm: 1.0
+  gradient_accumulation_steps: 8
+  mixed_precision: auto
+  early_stopping:
+    enabled: true
+    patience: 5
+    monitor: validation_top1
+    mode: max
+  resume_from: null
+evaluation:
+  top_k: [1, 3, 5]
+  calculate_mrr: true
+  measure_latency: true
+  evaluate_test_after_training: true
+checkpoint:
+  directory: checkpoints
+  save_best: true
+  save_last: true
+  save_every_n_epochs: 1
+  monitor: validation_top1
+  mode: max
+logging:
+  directory: runs
+  log_every_n_steps: 20
+  tensorboard: true
+  csv: true
+debug:
+  detect_anomaly: false
+inspection:
+  sample_limit: 1000
+  output: reports/grounding_inspection.json

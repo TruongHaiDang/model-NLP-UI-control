@@ -2,3 +2,12 @@ datasets/
 __pycache__/
 reports/dataset_analysis/
 reports/dataset_pipeline_tests/run-*/
+.cache/
+checkpoints/
+runs/
+*.pt
+*.pth
+*.safetensors
+*.pyc
+.pytest_cache/
+reports/grounding_inspection.json
