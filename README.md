@@ -74,3 +74,20 @@ Bài kiểm thử tạo fixture riêng từ 50 dòng đầu và 50 dòng cuối 
 - Giữ `provenance` để truy vết. Khi huấn luyện, chỉ đưa query và feature context được chọn vào encoder. `target_id` là nhãn pointer. `provenance` có thể chứa `positive_ids` hoặc `target_bbox`.
 
 Kết quả smoke test có trong [báo cáo kiểm thử](reports/dataset_pipeline_tests/README.md).
+
+## Dịch query sang tiếng Việt
+
+Chạy từ thư mục gốc của repo. Script tự chọn CUDA nếu có, hoặc dùng CPU. Lần đầu chạy với query tự do, script tải trọng số VinAI Translate. Sau đó, quá trình dịch chạy cục bộ.
+
+```bash
+python -m pip install 'torch>=2.6' 'transformers>=4.48,<5' sentencepiece tqdm
+python translate_dataset.py --input datasets/final --output datasets/final_vi
+```
+
+Script dịch trường `query` của cả bốn split, đặt `language` thành `vi` cho các dòng đã dịch và tạo liên kết tới `contexts.sqlite` gốc. Các mẫu thao tác web giữ nguyên nhãn giao diện và giá trị nhập hoặc chọn. Query tự do được dịch bằng [VinAI Translate English-to-Vietnamese v2](https://huggingface.co/vinai/vinai-translate-en2vi-v2).
+
+Để thử dịch 20 query trên split mobile trước khi chạy toàn bộ:
+
+```bash
+python translate_dataset.py --input datasets/final/test_mobile.jsonl --output datasets/final_vi_preview --limit 20
+```

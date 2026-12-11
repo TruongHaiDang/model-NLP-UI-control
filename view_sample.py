@@ -1,7 +1,7 @@
 import json
 import random
 
-DATASET_PATH = "datasets/unified/train.jsonl"
+DATASET_PATH = "datasets/cleaned/train.jsonl"
 NUM_SAMPLES = 3
 
 samples = {
